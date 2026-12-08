@@ -944,13 +944,23 @@ addEventListener('scroll',u,{passive:true});document.addEventListener('scroll',u
   </div>
   <div class="panel formpanel reveal" id="enquire" style="margin-top:20px;min-height:0">
    <h3 class="d" style="font-size:clamp(40px,5vw,64px);margin-bottom:28px">Send us an enquiry</h3>
-   <form class="enq" action="#">
-    <div class="fld"><label for="f-name">Your name</label><input id="f-name" type="text" autocomplete="name"></div>
-    <div class="fld"><label for="f-contact">Email or phone</label><input id="f-contact" type="text" autocomplete="email"></div>
-    <div class="fld"><label for="f-int">I am interested in</label><select id="f-int"><option>Gym membership</option><option>Ministry of Fitness classes</option><option>Personal training</option><option>Something else</option></select></div>
-    <div class="fld wide"><label for="f-msg">Message</label><textarea id="f-msg" rows="4"></textarea></div>
-    <button class="btn red" type="button">Send enquiry</button>
+   <form class="enq" name="enquiry" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="enquiry">
+    <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+    <div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+    <div class="fld"><label for="f-contact">Email or phone</label><input id="f-contact" name="contact" type="text" autocomplete="email" required></div>
+    <div class="fld"><label for="f-int">I am interested in</label><select id="f-int" name="interest"><option>Gym membership</option><option>Ministry of Fitness classes</option><option>Personal training</option><option>Something else</option></select></div>
+    <div class="fld wide"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4"></textarea></div>
+    <button class="btn red" type="submit">Send enquiry</button>
    </form>
+   <p class="enq-msg" role="status" aria-live="polite" hidden style="font-size:20px">Thanks, we have your enquiry and will be in touch soon.</p>
+   <script>
+   (function(){var f=document.querySelector('form[name="enquiry"]'),m=document.querySelector('.enq-msg');if(!f||!m)return;
+   f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type="submit"]');b.disabled=true;b.textContent='Sending...';
+   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+   .then(function(r){if(!r.ok)throw 0;f.hidden=true;m.hidden=false;})
+   .catch(function(){b.disabled=false;b.textContent='Send enquiry';m.hidden=false;m.textContent='Sorry, that did not send. Please call 01772 379293 or email heskethbankgym@gmail.com.';});});})();
+   </script>
   </div>
  </div>
 </section>
